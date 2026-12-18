@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/mooc2_desktop_arm_aiscad_sim.gif`](./aiscad/mooc2_desktop_arm_aiscad_sim.gif)。
+- 定型 v1 硬件基线为 **6× 飞特 STS3215 (12V, 30 kg·cm, 12-bit 磁编码串口总线舵机) + Ø44 mm 快换末端法兰**，发布选型报告 [`docs/HARDWARE_SELECTION.md`](./docs/HARDWARE_SELECTION.md)。
+- 将示意模型升级为可直接切片打印的配重底座、STS3215 U 型架、镂空连杆与 Ø44 mm 快换法兰套件 [`cad/stl/mooc2_desktop_arm_kit.stl`](./cad/stl/mooc2_desktop_arm_kit.stl) 及 [`urdf/mooc2_robot.urdf`](./urdf/mooc2_robot.urdf)。
+- 新增 ESP32-S3 单总线驱动固件 [`firmware/mooc2_sts3215_bus/mooc2_sts3215_bus.ino`](./firmware/mooc2_sts3215_bus/mooc2_sts3215_bus.ino)（编译 CI 覆盖）、SDK 逆运动学与 3 个独立 STEM 教学课程脚本（[`examples/`](./examples/)）。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

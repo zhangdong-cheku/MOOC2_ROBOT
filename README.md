@@ -103,3 +103,26 @@ flowchart LR
 ## 开源协议
 
 本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
+
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `16` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/mooc2_desktop_arm_aiscad_sim.gif" alt="MOOC2_ROBOT AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/mooc2_desktop_arm.scadz`](./aiscad/mooc2_desktop_arm.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad/parametric/mooc2_desktop_arm.scadz`](./cad/parametric/mooc2_desktop_arm.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 定型 v1 硬件基线为 **6× 飞特 STS3215 (12V, 30 kg·cm, 12-bit 磁编码串口总线舵机) + Ø44 mm 快换末端法兰**，发布选型报告 [`docs/HARDWARE_SELECTION.md`](./docs/HARDWARE_SELECTION.md)。
+- 将示意模型升级为可直接切片打印的配重底座、STS3215 U 型架、镂空连杆与 Ø44 mm 快换法兰套件 [`cad/stl/mooc2_desktop_arm_kit.stl`](./cad/stl/mooc2_desktop_arm_kit.stl) 及 [`urdf/mooc2_robot.urdf`](./urdf/mooc2_robot.urdf)。
+- 新增 ESP32-S3 单总线驱动固件 [`firmware/mooc2_sts3215_bus/mooc2_sts3215_bus.ino`](./firmware/mooc2_sts3215_bus/mooc2_sts3215_bus.ino)（编译 CI 覆盖）、SDK 逆运动学与 3 个独立 STEM 教学课程脚本（[`examples/`](./examples/)）。
+
+---
+<!-- AISCAD_SECTION_END -->
