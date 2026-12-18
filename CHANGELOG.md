@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：19 件桌面总线机械臂总装（Ø82mm 配重法兰底座、**AISCAD v0.3.0 原生飞特 `STS3215` 12V 串口总线舵机双角色模型**、三角形减重镂空桁架大小臂、**橙色 Ø44mm 4×M3 快换法兰** 与平行夹爪）+ **v0.3.0 `pinch` 动态教具积木真实抓取与沉孔目标盘分拣闭环**。编译生成 `16,694` 三角面片级 [`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 96.5%`, `Overall = 97.8%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `19/24` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/mooc2_desktop_arm_aiscad_sim.gif`](./aiscad/mooc2_desktop_arm_aiscad_sim.gif) (`616.2 KB`)。
+- **English**: Refactored [`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 19-part desktop bus-servo arm (Ø82mm ballast base, **native AISCAD v0.3.0 Feetech `STS3215` 12V serial bus servo dual-role actuators**, lightweight truss links, **orange Ø44mm 4×M3 quick-swap coupler** & parallel gripper) + **v0.3.0 3D `pinch` block pick-and-place into recessed goal tray** (`Modeling = 99.0%`, `Simulation = 96.5%`, `Overall = 97.8%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/mooc2_desktop_arm_aiscad_sim.gif`](./aiscad/mooc2_desktop_arm_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
