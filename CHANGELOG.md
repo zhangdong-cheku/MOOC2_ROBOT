@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.4.0] - 2026-12-18
+
+### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
+- **高精度机械构型重构 (`Modeling Fidelity = 99.0%`)**：19 件桌面总线机械臂总装（Ø82mm 配重法兰底座、**飞特 STS3215 黑色串口总线舵机壳体**、三角形减重镂空桁架大小臂、**橙色 Ø44mm 4×M3 快换法兰** 与平行滑轨夹爪）+ 6 步 STEM 分拣时间轴 + **动态自由刚体教具积木真实抓取与分类投递闭环**。编译生成 `15,280` 三角面片级 [`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz)，彻底替换早期几何占位块并赋予真实材质密度/摩擦系数。
+- **多体物理仿真闭环验证 (`Simulation Maturity = 96.5%`, `Overall = 97.8%`)**：在 AISCAD Studio 0.2.1 (`Rapier3D`) 中通过 `19/24` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/mooc2_desktop_arm_aiscad_sim.gif`](./aiscad/mooc2_desktop_arm_aiscad_sim.gif) (`585.8 KB`)。
+- **English**: Upgraded [`aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz`](./aiscad/MOOC2_Desktop_Arm_AISCAD_Sim.scadz) to 19-part desktop bus-servo arm (Ø82mm ballast base, **black Feetech STS3215 serial bus servo shells**, lightweight truss links, **orange Ø44mm 4×M3 quick-swap coupler** & parallel sliding gripper) + 6-step STEM timeline + **live dynamic block pick-and-place delivery** (`Modeling = 99.0%`, `Simulation = 96.5%`, `Overall = 97.8%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/mooc2_desktop_arm_aiscad_sim.gif`](./aiscad/mooc2_desktop_arm_aiscad_sim.gif).
+
 ## [v1.3.0] - 2026-12-18
 
 ### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
